@@ -22,7 +22,7 @@ const Comments: React.FC = (): React.ReactElement | null => {
 
   return (
     <Giscus
-      repo="milosz08/personal-blog"
+      repo="c0ifl4x/personal-blog"
       repoId={repoId}
       category="Comments"
       categoryId={categoryId}

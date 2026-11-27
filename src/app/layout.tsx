@@ -1,5 +1,4 @@
 import { type Metadata } from 'next';
-import Script from 'next/script';
 import { Footer, Layout, Navbar, ThemeSwitch } from 'nextra-theme-blog';
 import { Head, Search } from 'nextra/components';
 import { getPageMap } from 'nextra/page-map';
@@ -14,8 +13,6 @@ export async function generateMetadata(): Promise<Metadata> {
   return buildMetadata();
 }
 
-const analyticsReferer = process.env.NEXT_PUBLIC_ANALYTICS_REFERER;
-const analyticsWebpageId = process.env.NEXT_PUBLIC_ANALYTICS_WEBPAGE_ID;
 const gtmId = process.env.NEXT_PUBLIC_GTM_ID;
 
 type Props = {
@@ -26,9 +23,6 @@ async function RootLayout({ children }: Props): Promise<React.ReactElement> {
   return (
     <html lang="pl" suppressHydrationWarning>
       <Head />
-      {analyticsReferer && analyticsWebpageId && (
-        <Script defer={true} src={analyticsReferer} data-website-id={analyticsWebpageId} />
-      )}
       {gtmId && <GoogleTagManager gtmId={gtmId} />}
       <body>
         <Layout>

@@ -26,10 +26,15 @@ const buildMetadata = ({
   return {
     title: title || defTitle,
     description: description || defDescription,
+    alternates: {
+      types: {
+        'application/rss+xml': `${selfRefer}/feed.xml`,
+      },
+    },
     openGraph: {
       title: title || defTitle,
       description: description || defDescription,
-      locale: 'pl',
+      locale: 'pl_PL',
       images,
       url: selfRefer + urlSuffix,
       ...(type ? { type } : {}),
